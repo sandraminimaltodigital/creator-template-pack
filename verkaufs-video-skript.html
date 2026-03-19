@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verkaufs-Video-Skript</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --paper: #fffdf9;
+    --ink: #1a1714;
+    --accent: #d4380d;
+    --accent2: #597ef7;
+    --muted: #8c8078;
+    --line: #e8e2d9;
+    --highlight: #fff3b0;
+    --green: #389e0d;
+    --tag-bg: #fff7e6;
+    --tag-border: #ffd591;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Fraunces', Georgia, serif;
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  .top-bar {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 14px 48px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .top-bar-brand {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .top-bar-meta {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #aaa;
+    display: flex;
+    gap: 24px;
+  }
+
+  .platform-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  /* MAIN LAYOUT */
+  .wrapper {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 60px 40px 100px;
+  }
+
+  /* TITLE BLOCK */
+  .doc-header {
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 32px;
+    margin-bottom: 48px;
+  }
+
+  .doc-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 16px;
+  }
+
+  .doc-title {
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+  }
+
+  .doc-subtitle {
+    font-size: 16px;
+    font-weight: 300;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.6;
+  }
+
+  .doc-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 3px;
+    border: 1px solid var(--tag-border);
+    background: var(--tag-bg);
+    color: #ad4e00;
+  }
+
+  .tag.blue {
+    border-color: #adc6ff;
+    background: #f0f5ff;
+    color: #1d39c4;
+  }
+
+  .tag.green {
+    border-color: #b7eb8f;
+    background: #f6ffed;
+    color: #389e0d;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent2);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-bottom: 48px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .info-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .info-value {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* SCENE BLOCKS */
+  .scene {
+    margin-bottom: 36px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    page-break-inside: avoid;
+  }
+
+  .scene-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 24px;
+    background: var(--ink);
+    color: var(--bg);
+  }
+
+  .scene-num {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #666;
+    flex-shrink: 0;
+  }
+
+  .scene-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    flex: 1;
+  }
+
+  .scene-time {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: #888;
+    flex-shrink: 0;
+  }
+
+  .scene-type {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .type-hook { background: var(--accent); color: white; }
+  .type-build { background: #1d39c4; color: white; }
+  .type-reveal { background: var(--green); color: white; }
+  .type-proof { background: #722ed1; color: white; }
+  .type-cta { background: #d46b08; color: white; }
+
+  .scene-body {
+    padding: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .scene-body.full {
+    grid-template-columns: 1fr;
+  }
+
+  .col-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  /* SCRIPT TEXT */
+  .script-text {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.9;
+    color: var(--ink);
+    font-style: italic;
+  }
+
+  .script-text .emphasis {
+    font-weight: 700;
+    font-style: normal;
+    background: var(--highlight);
+    padding: 1px 3px;
+  }
+
+  .script-text .pause {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-style: normal;
+    color: var(--muted);
+    display: inline-block;
+    padding: 0 6px;
+    letter-spacing: 1px;
+  }
+
+  /* SCREEN DIRECTIONS */
+  .screen-dir {
+    background: #f0f5ff;
+    border: 1px solid #adc6ff;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 1.7;
+    color: #1d39c4;
+  }
+
+  .screen-dir .dir-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #597ef7;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .screen-dir ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .screen-dir ul li::before {
+    content: '→ ';
+    color: #597ef7;
+    font-weight: 700;
+  }
+
+  /* TEXT OVERLAYS */
+  .overlay-box {
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .overlay-box .ov-label {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent2);
+    flex-shrink: 0;
+    padding-top: 2px;
+  }
+
+  .overlay-box .ov-text {
+    color: #f5f0eb;
+  }
+
+  /* TIP BOX */
+  .tip-box {
+    background: #f6ffed;
+    border: 1px solid #b7eb8f;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-top: 10px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    color: #389e0d;
+  }
+
+  .tip-box::before {
+    content: '💡 TIP: ';
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    margin-bottom: 48px;
+  }
+
+  .timeline-bar {
+    display: flex;
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 12px;
+    gap: 2px;
+  }
+
+  .tl-seg {
+    height: 100%;
+    border-radius: 2px;
+    position: relative;
+  }
+
+  .tl-seg.hook { background: var(--accent); flex: 3; }
+  .tl-seg.build { background: #1d39c4; flex: 5; }
+  .tl-seg.reveal { background: var(--green); flex: 4; }
+  .tl-seg.proof { background: #722ed1; flex: 4; }
+  .tl-seg.cta { background: #d46b08; flex: 4; }
+
+  .tl-labels {
+    display: flex;
+    gap: 2px;
+  }
+
+  .tl-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .tl-label .tl-time { color: var(--ink); font-size: 10px; }
+  .tl-label.hook { flex: 3; }
+  .tl-label.build { flex: 5; }
+  .tl-label.reveal { flex: 4; }
+  .tl-label.proof { flex: 4; }
+  .tl-label.cta { flex: 4; }
+
+  /* HOOK FORMULA */
+  .formula-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 28px;
+    margin-bottom: 48px;
+  }
+
+  .formula-title {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+
+  .formula-items {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .formula-item {
+    background: var(--ink);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  .formula-op {
+    font-family: 'Space Mono', monospace;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .formula-result {
+    background: var(--accent);
+    color: white;
+    padding: 10px 18px;
+    border-radius: 4px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 32px;
+  }
+
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--line);
+  }
+
+  .divider-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* VARIATIONS */
+  .variations {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .var-header {
+    padding: 16px 24px;
+    background: #1d39c4;
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .var-item {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .var-item:last-child { border-bottom: none; }
+
+  .var-platform {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+
+  .var-hook {
+    font-size: 15px;
+    font-style: italic;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  /* CHECKLIST */
+  .checklist {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin-bottom: 48px;
+  }
+
+  .checklist-header {
+    padding: 16px 24px;
+    background: var(--green);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .check-item {
+    padding: 14px 24px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .check-item:last-child { border-bottom: none; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--line);
+    border-radius: 3px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--green);
+    font-weight: 700;
+  }
+
+  .check-item .check-note {
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  @media(max-width:700px) {
+    .wrapper{padding:32px 20px 80px;}
+    .scene-body{grid-template-columns:1fr;}
+    .info-box{grid-template-columns:1fr;}
+    .formula-items{flex-direction:column;align-items:flex-start;}
+    .var-item{grid-template-columns:1fr;}
+    .top-bar{padding:12px 20px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="top-bar-brand">Creator Template Pack™</div>
+  <div class="top-bar-meta">
+    <span class="platform-badge">📱 TikTok / Instagram Reels</span>
+    <span class="platform-badge">🎬 Screen Recording</span>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- HEADER -->
+  <div class="doc-header">
+    <div class="doc-eyebrow">Verkaufs-Video-Skript · V1.0</div>
+    <h1 class="doc-title">„Ich habe in 24h ein digitales Produkt erstellt & verkauft"</h1>
+    <p class="doc-subtitle">Anonymes Screen-Recording-Video für TikTok, Instagram Reels & YouTube Shorts — kein Gesicht, kein Mikrofon, nur Text & Bildschirm.</p>
+    <div class="doc-tags">
+      <span class="tag">Anonym</span>
+      <span class="tag">Screen Recording</span>
+      <span class="tag blue">45–60 Sek.</span>
+      <span class="tag green">Kein Equipment</span>
+      <span class="tag">Viral-Format</span>
+    </div>
+  </div>
+
+  <!-- INFO BOX -->
+  <div class="info-box">
+    <div class="info-item">
+      <div class="info-label">Videolänge</div>
+      <div class="info-value">45–60 Sek.</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Format</div>
+      <div class="info-value">9:16 Vertikal</div>
+    </div>
+    <div class="info-item">
+      <div class="info-label">Aufnahme</div>
+      <div class="info-value">Screen + Text</div>
+    </div>
+  </div>
+
+  <!-- TIMELINE -->
+  <div class="timeline">
+    <div class="col-label" style="margin-bottom:16px;">Video-Struktur auf einen Blick</div>
+    <div class="timeline-bar">
+      <div class="tl-seg hook"></div>
+      <div class="tl-seg build"></div>
+      <div class="tl-seg reveal"></div>
+      <div class="tl-seg proof"></div>
+      <div class="tl-seg cta"></div>
+    </div>
+    <div class="tl-labels">
+      <div class="tl-label hook"><span class="tl-time">0–8s</span>HOOK</div>
+      <div class="tl-label build"><span class="tl-time">8–22s</span>PROZESS</div>
+      <div class="tl-label reveal"><span class="tl-time">22–35s</span>REVEAL</div>
+      <div class="tl-label proof"><span class="tl-time">35–48s</span>BEWEIS</div>
+      <div class="tl-label cta"><span class="tl-time">48–60s</span>CTA</div>
+    </div>
+  </div>
+
+  <!-- FORMULA -->
+  <div class="formula-box">
+    <div class="formula-title">Hook-Formel</div>
+    <div class="formula-items">
+      <div class="formula-item">Kühne Behauptung</div>
+      <div class="formula-op">+</div>
+      <div class="formula-item">Zeitdruck</div>
+      <div class="formula-op">+</div>
+      <div class="formula-item">Konkretes Ergebnis</div>
+      <div class="formula-op">=</div>
+      <div class="formula-result">Stopp-Effekt im Scroll</div>
+    </div>
+  </div>
+
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-label">Szenen</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <!-- SCENE 1: HOOK -->
+  <div class="scene">
+    <div class="scene-header">
+      <div class="scene-num">01</div>
+      <div class="scene-title">Der Hook — Stopp im Scroll</div>
+      <div class="scene-time">0–8 Sek.</div>
+      <div class="scene-type type-hook">HOOK</div>
+    </div>
+    <div class="scene-body">
+      <div>
+        <div class="col-label">Eingeblendeter Text (groß, mittig)</div>
+        <div class="overlay-box">
+          <div class="ov-label">TEXT</div>
+          <div class="ov-text">Ich habe in 24 Stunden ein digitales Produkt erstellt und verkauft 💸</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">SUBTEXT</div>
+          <div class="ov-text">Kein Gesicht. Kein Mikrofon. Nur dieser Bildschirm.</div>
+        </div>
+        <div class="tip-box">Weiße Schrift auf schwarzem Hintergrund, große Schrift — maximaler Kontrast für Autoplay ohne Ton.</div>
+      </div>
+      <div>
+        <div class="col-label">Was auf dem Screen zu sehen ist</div>
+        <div class="screen-dir">
+          <span class="dir-label">Screen-Anweisung</span>
+          <ul>
+            <li>Schwarzer Hintergrund, Text erscheint Wort für Wort</li>
+            <li>Cursor bewegt sich langsam — zeigt: „jemand tippt das gerade"</li>
+            <li>Zahl „24:00:00" tickt im Hintergrund runter</li>
+            <li>Subtiler Sound: Tastatur-Klicken (optional)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 2: PROZESS -->
+  <div class="scene">
+    <div class="scene-header">
+      <div class="scene-num">02</div>
+      <div class="scene-title">Der Prozess — Schnelle Cuts</div>
+      <div class="scene-time">8–22 Sek.</div>
+      <div class="scene-type type-build">PROZESS</div>
+    </div>
+    <div class="scene-body">
+      <div>
+        <div class="col-label">Text-Overlays (je 2–3 Sek.)</div>
+        <div class="overlay-box">
+          <div class="ov-label">CUT 1</div>
+          <div class="ov-text">Schritt 1: Ich habe recherchiert, was Content Creator wirklich brauchen 🔍</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">CUT 2</div>
+          <div class="ov-text">Schritt 2: 30 Social-Media-Templates gebaut — in Canva, kostenlos ✏️</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">CUT 3</div>
+          <div class="ov-text">Schritt 3: Verkaufsseite erstellt — keine Programmierkenntnisse nötig 🖥️</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">CUT 4</div>
+          <div class="ov-text">Schritt 4: Preis gesetzt: 17 € 💰</div>
+        </div>
+      </div>
+      <div>
+        <div class="col-label">Was auf dem Screen zu sehen ist</div>
+        <div class="screen-dir">
+          <span class="dir-label">Screen-Anweisung</span>
+          <ul>
+            <li>CUT 1: Browser mit Google-Suche zu „Content Creator Probleme"</li>
+            <li>CUT 2: Canva-Oberfläche, Templates werden bearbeitet (Zeitraffer)</li>
+            <li>CUT 3: Verkaufsseite wird im Browser gescrollt</li>
+            <li>CUT 4: Gumroad-Einstellungsseite, Preisfeld zeigt „17"</li>
+            <li>Jeder Cut: 2–3 Sek., harter Schnitt, Fortschrittsbalken oben</li>
+          </ul>
+        </div>
+        <div class="tip-box">Zeitraffer läuft mit 4x Geschwindigkeit — wirkt produktiv und fesselnd.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 3: REVEAL -->
+  <div class="scene">
+    <div class="scene-header">
+      <div class="scene-num">03</div>
+      <div class="scene-title">Der Reveal — Das Ergebnis</div>
+      <div class="scene-time">22–35 Sek.</div>
+      <div class="scene-type type-reveal">REVEAL</div>
+    </div>
+    <div class="scene-body">
+      <div>
+        <div class="col-label">Text-Overlay (großer Moment)</div>
+        <div class="overlay-box" style="border-left: 3px solid #52c41a;">
+          <div class="ov-label" style="color:#52c41a;">REVEAL</div>
+          <div class="ov-text" style="font-size:15px; font-weight:bold;">Ergebnis nach 24 Stunden:</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">TEXT</div>
+          <div class="ov-text">Erste Verkäufe noch am selben Tag 📦</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">TEXT</div>
+          <div class="ov-text">Das Produkt verkauft sich weiter — ohne dass ich etwas tue 😴💸</div>
+        </div>
+      </div>
+      <div>
+        <div class="col-label">Was auf dem Screen zu sehen ist</div>
+        <div class="screen-dir">
+          <span class="dir-label">Screen-Anweisung</span>
+          <ul>
+            <li>Gumroad Dashboard: Balkendiagramm mit ersten Verkäufen</li>
+            <li>E-Mail-Postfach: „New Sale" Benachrichtigung aufpoppen lassen</li>
+            <li>Optional: Betrag unkenntlich machen — erhöht Neugier</li>
+            <li>Konfetti-Animation oder Zoom auf den „Verkauft"-Status</li>
+          </ul>
+        </div>
+        <div class="tip-box">Zahlen NICHT zeigen — Neugier hält länger als Beweis. Der Reveal kommt im nächsten Video.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 4: SOCIAL PROOF -->
+  <div class="scene">
+    <div class="scene-header">
+      <div class="scene-num">04</div>
+      <div class="scene-title">Der Beweis — Warum das funktioniert</div>
+      <div class="scene-time">35–48 Sek.</div>
+      <div class="scene-type type-proof">BEWEIS</div>
+    </div>
+    <div class="scene-body">
+      <div>
+        <div class="col-label">Text-Overlays</div>
+        <div class="overlay-box">
+          <div class="ov-label">FAKT 1</div>
+          <div class="ov-text">Digitale Produkte: einmal erstellt, unendlich oft verkauft ♾️</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">FAKT 2</div>
+          <div class="ov-text">Kein Lager. Kein Versand. Kein Stress.</div>
+        </div>
+        <div class="overlay-box">
+          <div class="ov-label">FAKT 3</div>
+          <div class="ov-text">Startkapital: 0 € ✅</div>
+        </div>
+      </div>
+      <div>
+        <div class="col-label">Was auf dem Screen zu sehen ist</div>
+        <div class="screen-dir">
+          <span class="dir-label">Screen-Anweisung</span>
+          <ul>
+            <li>Infografik-Stil: 3 Punkte mit Icons erscheinen nacheinander</li>
+            <li>Hintergrund: dunkler Gradient, weiße Schrift</li>
+            <li>Jeder Punkt: kurze Einblend-Animation (Slide-in von links)</li>
+            <li>Letzte Einblendung: „0 €" in großer, gelber Schrift</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENE 5: CTA -->
+  <div class="scene">
+    <div class="scene-header">
+      <div class="scene-num">05</div>
+      <div class="scene-title">Der CTA — Die Aktion</div>
+      <div class="scene-time">48–60 Sek.</div>
+      <div class="scene-type type-cta">CTA</div>
+    </div>
+    <div class="scene-body">
+      <div>
+        <div class="col-label">Text-Overlays (CTA-Sequenz)</div>
+        <div class="overlay-box" style="border-left:3px solid #d46b08;">
+          <div class="ov-label" style="color:#d46b08;">CTA 1</div>
+          <div class="ov-text">Willst du das Template Pack das ich benutzt habe?</div>
+        </div>
+        <div class="overlay-box" style="border-left:3px solid #d46b08;">
+          <div class="ov-label" style="color:#d46b08;">CTA 2</div>
+          <div class="ov-text">👇 Link in Bio — für 17 €</div>
+        </div>
+        <div class="overlay-box" style="border-left:3px solid #d46b08;">
+          <div class="ov-label" style="color:#d46b08;">CTA 3</div>
+          <div class="ov-text">Folge mir für Part 2 — ich zeige die genauen Zahlen 📊</div>
+        </div>
+        <div class="tip-box">„Part 2 — ich zeige die Zahlen" ist der stärkste Retention-Hook. Er erzwingt Follows.</div>
+      </div>
+      <div>
+        <div class="col-label">Was auf dem Screen zu sehen ist</div>
+        <div class="screen-dir">
+          <span class="dir-label">Screen-Anweisung</span>
+          <ul>
+            <li>Link-in-Bio-Page kurz einblenden (z.B. Linktree oder Gumroad)</li>
+            <li>Pfeil-Animation zeigt auf „Bio"-Symbol</li>
+            <li>Preis „17 €" groß einblenden — durchgestrichen „49 €"</li>
+            <li>Letztes Frame: „PART 2 FOLGT" — weißer Text, schwarzer BG</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOOK VARIATIONS -->
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-label">Hook-Variationen</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="variations">
+    <div class="var-header">3 alternative Hooks zum Testen (A/B-Test empfohlen)</div>
+    <div class="var-item">
+      <div class="var-platform">🔥 Variante A<br><span style="color:#389e0d;font-size:10px;">NEUGIER</span></div>
+      <div class="var-hook">„Niemand spricht darüber — wie ich in 24h passives Einkommen aufgebaut habe, ohne mein Gesicht zu zeigen."</div>
+    </div>
+    <div class="var-item">
+      <div class="var-platform">⚡ Variante B<br><span style="color:#1d39c4;font-size:10px;">SCHMERZ</span></div>
+      <div class="var-hook">„Du postest täglich auf Instagram und wächst trotzdem nicht? Das war mein Problem — bis ich das hier gemacht habe."</div>
+    </div>
+    <div class="var-item">
+      <div class="var-platform">💰 Variante C<br><span style="color:#d46b08;font-size:10px;">ERGEBNIS</span></div>
+      <div class="var-hook">„Mein erstes digitales Produkt: 17 € Preis, 0 € Startkapital, erster Verkauf nach 6 Stunden."</div>
+    </div>
+  </div>
+
+  <!-- PRODUCTION CHECKLIST -->
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-label">Produktion</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="checklist">
+    <div class="checklist-header">Checkliste vor dem Upload</div>
+    <div class="check-item"><div class="check-box">✓</div>Screen-Recording Software bereit (OBS, Loom oder QuickTime)<span class="check-note">KOSTENLOS</span></div>
+    <div class="check-item"><div class="check-box">✓</div>Video in 9:16 exportiert (1080 × 1920 px)<span class="check-note">PFLICHT</span></div>
+    <div class="check-item"><div class="check-box">✓</div>Alle persönlichen Daten im Screen unkenntlich gemacht<span class="check-note">ANONYM</span></div>
+    <div class="check-item"><div class="check-box">✓</div>Hintergrundmusik (Trending Sound auf TikTok nutzen!)<span class="check-note">REICHWEITE</span></div>
+    <div class="check-item"><div class="check-box">✓</div>Untertitel/Text gut lesbar ohne Ton (80% schauen stumm)<span class="check-note">WICHTIG</span></div>
+    <div class="check-item"><div class="check-box">✓</div>Caption mit Hook-Frage geschrieben<span class="check-note">ENGAGEMENT</span></div>
+    <div class="check-item"><div class="check-box">✓</div>Link in Bio gesetzt (Gumroad-Produktlink)<span class="check-note">CONVERSION</span></div>
+    <div class="check-item"><div class="check-box">✓</div>„Part 2" als Teaser angekündigt<span class="check-note">FOLLOW-MAGNET</span></div>
+  </div>
+
+  <!-- CAPTION -->
+  <div class="section-divider">
+    <div class="divider-line"></div>
+    <div class="divider-label">Post-Caption</div>
+    <div class="divider-line"></div>
+  </div>
+
+  <div class="scene">
+    <div class="scene-header">
+      <div class="scene-num">✍️</div>
+      <div class="scene-title">Fertige Caption für den Post</div>
+      <div class="scene-time">Copy & Paste</div>
+      <div class="scene-type type-cta">CAPTION</div>
+    </div>
+    <div class="scene-body full">
+      <div>
+        <div class="col-label">TikTok / Instagram Caption</div>
+        <div class="script-text" style="background:var(--bg);padding:24px;border-radius:6px;border:1px solid var(--line);font-style:normal;font-size:15px;">
+          Ich habe in 24h ein digitales Produkt erstellt & meinen ersten Verkauf gemacht 💸<br><br>
+          Kein Gesicht. Kein Mikrofon. Nur ein Laptop.<br><br>
+          Das komplette Template Pack das ich benutzt habe → <span class="emphasis">Link in Bio</span><br><br>
+          Part 2 kommt — ich zeige die genauen Zahlen 👇<br><br>
+          <span style="color:var(--muted);font-size:13px;">#digitalesprodukt #passiveincome #contentcreator #templatepack #onlinegeldverdienen #tiktokmarketing</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
