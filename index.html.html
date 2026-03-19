@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Creator Template Pack</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0eb;
+    --accent: #ff4d1c;
+    --accent2: #ffd166;
+    --muted: #1e1e1e;
+    --border: #2a2a2a;
+    --text-muted: #888;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--black); color: var(--white); font-family: 'DM Sans', sans-serif; font-weight: 300; overflow-x: hidden; }
+  body::before { content:''; position:fixed; inset:0; background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E"); pointer-events:none; z-index:9999; opacity:0.4; }
+
+  /* HERO */
+  .hero { min-height:100vh; display:grid; grid-template-columns:1fr 1fr; position:relative; overflow:hidden; }
+  .hero-left { padding:60px 50px; display:flex; flex-direction:column; justify-content:center; position:relative; z-index:2; }
+  .badge { display:inline-flex; align-items:center; gap:8px; background:var(--accent); color:white; font-family:'Syne',sans-serif; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; padding:8px 16px; border-radius:2px; width:fit-content; margin-bottom:32px; animation:fadeUp 0.6s ease both; }
+  .badge::before { content:'●'; animation:blink 1.5s infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  h1 { font-family:'Syne',sans-serif; font-size:clamp(48px,6vw,88px); font-weight:800; line-height:0.95; letter-spacing:-2px; margin-bottom:28px; animation:fadeUp 0.6s 0.1s ease both; }
+  h1 .line-accent { color:var(--accent); }
+  h1 .line-yellow { color:var(--accent2); }
+  .hero-sub { font-size:17px; line-height:1.7; color:#aaa; max-width:420px; margin-bottom:44px; animation:fadeUp 0.6s 0.2s ease both; }
+  .cta-group { display:flex; align-items:center; gap:20px; animation:fadeUp 0.6s 0.3s ease both; }
+  .btn-primary { background:var(--accent); color:white; border:none; font-family:'Syne',sans-serif; font-size:15px; font-weight:700; padding:18px 36px; cursor:pointer; border-radius:3px; transition:transform 0.2s,box-shadow 0.2s; letter-spacing:0.5px; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 30px rgba(255,77,28,0.4); }
+  .price-tag { font-family:'Syne',sans-serif; font-size:13px; color:var(--text-muted); }
+  .price-tag strong { color:var(--white); font-size:22px; }
+
+  /* MOCKUP */
+  .hero-right { position:relative; display:flex; align-items:center; justify-content:center; padding:60px 40px; }
+  .mockup-stack { position:relative; width:300px; height:500px; }
+  .mock-card { position:absolute; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(0,0,0,0.6); }
+  .mock-card:nth-child(1) { width:200px; height:200px; top:0; left:50px; transform:rotate(-4deg); animation:floatIn 0.8s 0.4s ease both; }
+  .mock-card:nth-child(2) { width:180px; height:320px; top:60px; right:0; transform:rotate(3deg); animation:floatIn 0.8s 0.55s ease both; }
+  .mock-card:nth-child(3) { width:220px; height:180px; bottom:30px; left:0; transform:rotate(-2deg); animation:floatIn 0.8s 0.7s ease both; }
+  @keyframes floatIn { from{opacity:0;transform:translateY(40px);} to{opacity:1;} }
+  .t1 { background:linear-gradient(135deg,#1a1a2e,#0f3460); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; padding:20px; width:100%; height:100%; }
+  .t1-dot { width:40px; height:40px; border-radius:50%; background:var(--accent); margin-bottom:4px; }
+  .t1-bar { height:6px; border-radius:3px; background:rgba(255,255,255,0.3); }
+  .t1-bar.w80{width:80%;} .t1-bar.w60{width:60%;} .t1-bar.w40{width:40%;}
+  .t2 { background:linear-gradient(160deg,#0d0d0d,#1a0a0a); padding:20px; display:flex; flex-direction:column; gap:12px; width:100%; height:100%; }
+  .t2-img { width:100%; height:140px; background:linear-gradient(135deg,var(--accent),var(--accent2)); border-radius:8px; }
+  .t2-line { height:8px; border-radius:4px; background:rgba(255,255,255,0.15); }
+  .t2-line.w90{width:90%;} .t2-line.w70{width:70%;} .t2-line.w50{width:50%;}
+  .t2-btn { height:32px; background:var(--accent); border-radius:4px; width:60%; }
+  .t3 { background:linear-gradient(135deg,#0a1628,#1e3a5f); display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:16px; align-content:center; width:100%; height:100%; }
+  .t3-box { height:60px; border-radius:6px; }
+  .t3-box:nth-child(1){background:var(--accent);} .t3-box:nth-child(2){background:rgba(255,255,255,0.1);}
+  .t3-box:nth-child(3){background:rgba(255,255,255,0.1);} .t3-box:nth-child(4){background:var(--accent2);}
+  .hero-deco { position:absolute; font-family:'Syne',sans-serif; font-size:200px; font-weight:800; color:rgba(255,255,255,0.015); top:50%; left:50%; transform:translate(-50%,-50%); white-space:nowrap; pointer-events:none; letter-spacing:-10px; }
+
+  /* STATS */
+  .stats-bar { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+  .stat-item { padding:40px 30px; border-right:1px solid var(--border); text-align:center; }
+  .stat-item:last-child{border-right:none;}
+  .stat-num { font-family:'Syne',sans-serif; font-size:48px; font-weight:800; letter-spacing:-2px; color:var(--accent2); line-height:1; margin-bottom:8px; }
+  .stat-label { font-size:13px; color:var(--text-muted); }
+
+  /* SECTIONS */
+  .section { padding:100px 60px; }
+  .section-label { font-family:'Syne',sans-serif; font-size:11px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:20px; }
+  .section-title { font-family:'Syne',sans-serif; font-size:clamp(32px,4vw,52px); font-weight:800; letter-spacing:-1.5px; line-height:1.1; margin-bottom:60px; }
+
+  /* TEMPLATE GRID */
+  .template-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--border); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+  .template-item { background:var(--muted); padding:36px 28px; transition:background 0.3s; }
+  .template-item:hover{background:#252525;}
+  .t-icon { font-size:32px; margin-bottom:16px; display:block; }
+  .t-name { font-family:'Syne',sans-serif; font-size:16px; font-weight:700; margin-bottom:8px; }
+  .t-desc { font-size:13px; color:var(--text-muted); line-height:1.6; }
+  .t-count { display:inline-block; margin-top:12px; font-family:'Syne',sans-serif; font-size:11px; font-weight:700; color:var(--accent); letter-spacing:1px; }
+
+  /* PREVIEW */
+  .preview-section { padding:100px 60px; background:#0e0e0e; }
+  .preview-row { display:flex; gap:16px; margin-top:50px; overflow-x:auto; padding-bottom:16px; }
+  .preview-card { flex:0 0 auto; border-radius:12px; overflow:hidden; border:1px solid var(--border); transition:transform 0.3s,box-shadow 0.3s; }
+  .preview-card:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(0,0,0,0.5); }
+  .p1{width:200px;height:200px;background:linear-gradient(135deg,#1c1c1c,#2d2d2d);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;}
+  .p1-circle{width:60px;height:60px;border-radius:50%;background:var(--accent);}
+  .p1-lines{width:100%;display:flex;flex-direction:column;gap:6px;}
+  .p1-l{height:6px;border-radius:3px;background:rgba(255,255,255,0.2);} .p1-l.s{width:60%;}
+  .p2{width:200px;height:350px;background:linear-gradient(180deg,#0d0d0d,#1a1a1a);display:flex;flex-direction:column;gap:12px;padding:20px;}
+  .p2-banner{height:100px;border-radius:8px;background:linear-gradient(135deg,#ff4d1c,#ff8c42);}
+  .p2-content{display:flex;flex-direction:column;gap:8px;flex:1;}
+  .p2-tag{height:20px;width:60px;border-radius:10px;background:rgba(255,77,28,0.3);}
+  .p2-title{height:10px;border-radius:5px;background:rgba(255,255,255,0.6);width:90%;}
+  .p2-sub{height:8px;border-radius:4px;background:rgba(255,255,255,0.2);width:70%;}
+  .p2-sub2{height:8px;border-radius:4px;background:rgba(255,255,255,0.2);width:50%;}
+  .p2-cta{height:36px;border-radius:6px;background:var(--accent);margin-top:auto;}
+  .p3{width:350px;height:200px;background:linear-gradient(135deg,#080808,#181818);display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;padding:16px;}
+  .p3-q{border-radius:8px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:center;}
+  .p3-q:first-child{background:var(--accent);grid-column:1;grid-row:1/3;}
+  .p3-num{font-family:'Syne',sans-serif;font-size:32px;font-weight:800;color:white;}
+  .p3-dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,0.3);}
+  .p4{width:200px;height:200px;background:#0a0a14;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;position:relative;overflow:hidden;}
+  .p4-bg{position:absolute;top:-20px;right:-20px;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,0.3),transparent 70%);}
+  .p4-tag{font-family:'Syne',sans-serif;font-size:10px;font-weight:700;color:var(--accent2);letter-spacing:2px;margin-bottom:8px;}
+  .p4-t{height:10px;border-radius:5px;background:rgba(255,255,255,0.7);width:80%;margin-bottom:6px;}
+  .p4-s{height:8px;border-radius:4px;background:rgba(255,255,255,0.3);width:55%;}
+  .p5{width:200px;height:350px;background:linear-gradient(160deg,#141414,#0d1117);display:flex;flex-direction:column;align-items:center;padding:24px;gap:12px;}
+  .p5-avatar{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:3px solid rgba(255,255,255,0.1);}
+  .p5-name{height:10px;width:80px;border-radius:5px;background:rgba(255,255,255,0.6);}
+  .p5-handle{height:8px;width:60px;border-radius:4px;background:rgba(255,77,28,0.5);}
+  .p5-divider{width:100%;height:1px;background:var(--border);margin:4px 0;}
+  .p5-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;width:100%;}
+  .p5-stat{display:flex;flex-direction:column;align-items:center;gap:4px;}
+  .p5-sn{height:12px;width:30px;border-radius:4px;background:rgba(255,255,255,0.4);}
+  .p5-sl{height:7px;width:40px;border-radius:3px;background:rgba(255,255,255,0.15);}
+  .p5-bio{width:100%;display:flex;flex-direction:column;gap:6px;margin-top:4px;}
+  .p5-bl{height:7px;border-radius:3px;background:rgba(255,255,255,0.15);} .p5-bl.s{width:70%;}
+  .p5-follow{height:36px;width:100%;border-radius:6px;background:var(--accent);margin-top:auto;}
+
+  /* USE CASES */
+  .use-section{padding:100px 60px;}
+  .use-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--border);border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-top:50px;}
+  .use-item{background:var(--muted);padding:36px 32px;display:flex;gap:20px;align-items:flex-start;}
+  .use-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:rgba(255,255,255,0.08);line-height:1;flex-shrink:0;}
+  .use-content h3{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:8px;}
+  .use-content p{font-size:14px;color:var(--text-muted);line-height:1.7;}
+
+  /* CAPTIONS */
+  .captions-section{padding:100px 60px;}
+  .caption-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:50px;}
+  .caption-card{background:var(--muted);border:1px solid var(--border);border-radius:12px;padding:28px;transition:border-color 0.3s;}
+  .caption-card:hover{border-color:var(--accent);}
+  .caption-platform{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+  .caption-text{font-size:14px;line-height:1.8;color:#ccc;font-style:italic;}
+  .caption-hashtags{margin-top:12px;font-size:12px;color:#555;font-family:'Syne',sans-serif;font-weight:600;}
+
+  /* PRICING */
+  .pricing-section{padding:100px 60px;background:#0e0e0e;text-align:center;}
+  .price-card{max-width:480px;margin:60px auto 0;background:var(--muted);border:1px solid var(--border);border-radius:20px;padding:52px 44px;position:relative;overflow:hidden;}
+  .price-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+  .price-amount{font-family:'Syne',sans-serif;font-size:80px;font-weight:800;letter-spacing:-3px;line-height:1;color:var(--white);margin:16px 0;}
+  .price-amount span{font-size:32px;color:var(--text-muted);letter-spacing:0;}
+  .price-oldprice{font-size:15px;color:var(--text-muted);text-decoration:line-through;margin-bottom:4px;}
+  .price-save{display:inline-block;background:rgba(255,77,28,0.15);color:var(--accent);font-family:'Syne',sans-serif;font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 14px;border-radius:20px;margin-bottom:32px;border:1px solid rgba(255,77,28,0.3);}
+  .price-features{list-style:none;text-align:left;margin-bottom:36px;display:flex;flex-direction:column;gap:14px;}
+  .price-features li{display:flex;align-items:center;gap:12px;font-size:15px;color:#ccc;}
+  .price-features li::before{content:'✓';width:22px;height:22px;border-radius:50%;background:rgba(255,77,28,0.2);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;}
+  .btn-buy{width:100%;background:var(--accent);color:white;border:none;font-family:'Syne',sans-serif;font-size:16px;font-weight:700;padding:20px;cursor:pointer;border-radius:10px;transition:transform 0.2s,box-shadow 0.2s;letter-spacing:0.5px;}
+  .btn-buy:hover{transform:translateY(-2px);box-shadow:0 10px 40px rgba(255,77,28,0.4);}
+  .price-note{margin-top:16px;font-size:12px;color:var(--text-muted);}
+
+  /* FOOTER */
+  footer{padding:60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;color:var(--text-muted);font-size:13px;}
+  .footer-brand{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:var(--white);letter-spacing:-0.5px;}
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(24px);} to{opacity:1;transform:translateY(0);} }
+  ::-webkit-scrollbar{width:6px;height:6px;} ::-webkit-scrollbar-track{background:var(--black);} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:3px;}
+
+  @media(max-width:900px){
+    .hero{grid-template-columns:1fr;}
+    .hero-right{display:none;}
+    .template-grid{grid-template-columns:1fr;}
+    .stats-bar{grid-template-columns:1fr 1fr;}
+    .use-list,.caption-cards{grid-template-columns:1fr;}
+    .section,.preview-section,.use-section,.pricing-section,.captions-section{padding:60px 24px;}
+    footer{flex-direction:column;gap:16px;text-align:center;}
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-deco">CC</div>
+  <div class="hero-left">
+    <div class="badge">Neu — Digitales Produkt 2026</div>
+    <h1>Creator<br><span class="line-accent">Template</span><br><span class="line-yellow">Pack.</span></h1>
+    <p class="hero-sub">30 fertige Social-Media-Templates für Instagram, TikTok & LinkedIn — sofort einsetzbar, vollständig anpassbar. Kein Design-Skill nötig.</p>
+    <div class="cta-group">
+      <button class="btn-primary">Jetzt kaufen →</button>
+      <div class="price-tag">Nur <strong>17 €</strong><br>einmalig</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="mockup-stack">
+      <div class="mock-card"><div class="t1"><div class="t1-dot"></div><div class="t1-bar w80"></div><div class="t1-bar w60"></div><div class="t1-bar w40"></div></div></div>
+      <div class="mock-card"><div class="t2"><div class="t2-img"></div><div class="t2-line w90"></div><div class="t2-line w70"></div><div class="t2-line w50"></div><div class="t2-btn"></div></div></div>
+      <div class="mock-card"><div class="t3"><div class="t3-box"></div><div class="t3-box"></div><div class="t3-box"></div><div class="t3-box"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">30</div><div class="stat-label">fertige Templates</div></div>
+  <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">Plattformen</div></div>
+  <div class="stat-item"><div class="stat-num">∞</div><div class="stat-label">Nutzungen</div></div>
+  <div class="stat-item"><div class="stat-num">5 min</div><div class="stat-label">Setup-Zeit</div></div>
+</div>
+
+<section class="section">
+  <div class="section-label">— Was ist enthalten</div>
+  <h2 class="section-title">Alles was du brauchst,<br>nichts was du nicht brauchst.</h2>
+  <div class="template-grid">
+    <div class="template-item"><span class="t-icon">📸</span><div class="t-name">Feed Posts</div><div class="t-desc">Quadratische & Portrait-Templates für maximale Aufmerksamkeit im Feed.</div><span class="t-count">10 TEMPLATES</span></div>
+    <div class="template-item"><span class="t-icon">🎬</span><div class="t-name">Story & Reels Cover</div><div class="t-desc">Vertikale 9:16 Templates optimiert für Stories und Reels-Thumbnails.</div><span class="t-count">8 TEMPLATES</span></div>
+    <div class="template-item"><span class="t-icon">💼</span><div class="t-name">LinkedIn Carousel</div><div class="t-desc">Professionelle Carousel-Slides für maximale Reichweite auf LinkedIn.</div><span class="t-count">6 TEMPLATES</span></div>
+    <div class="template-item"><span class="t-icon">💬</span><div class="t-name">Quote Cards</div><div class="t-desc">Viral-optimierte Zitat-Templates — perfekt für Engagement-Boosts.</div><span class="t-count">4 TEMPLATES</span></div>
+    <div class="template-item"><span class="t-icon">📊</span><div class="t-name">Stats & Facts</div><div class="t-desc">Daten visuell darstellen — ideal für Nischen-Content und Reichweite.</div><span class="t-count">2 TEMPLATES</span></div>
+    <div class="template-item"><span class="t-icon">🎁</span><div class="t-name">BONUS: Caption-Vorlagen</div><div class="t-desc">50 fertige Caption-Texte für Instagram, TikTok & LinkedIn inklusive.</div><span class="t-count">50 CAPTIONS</span></div>
+  </div>
+</section>
+
+<section class="preview-section">
+  <div class="section-label">— Template Vorschau</div>
+  <h2 class="section-title">Sieh, was du bekommst.</h2>
+  <div class="preview-row">
+    <div class="preview-card"><div class="p1"><div class="p1-circle"></div><div class="p1-lines"><div class="p1-l"></div><div class="p1-l s"></div></div></div></div>
+    <div class="preview-card"><div class="p2"><div class="p2-banner"></div><div class="p2-content"><div class="p2-tag"></div><div class="p2-title"></div><div class="p2-sub"></div><div class="p2-sub2"></div><div class="p2-cta"></div></div></div></div>
+    <div class="preview-card"><div class="p3"><div class="p3-q"><div class="p3-num">01</div></div><div class="p3-q"><div class="p3-dot"></div></div><div class="p3-q"><div class="p3-dot"></div></div></div></div>
+    <div class="preview-card"><div class="p4"><div class="p4-bg"></div><div class="p4-tag">TRENDING</div><div class="p4-t"></div><div class="p4-s"></div></div></div>
+    <div class="preview-card"><div class="p5"><div class="p5-avatar"></div><div class="p5-name"></div><div class="p5-handle"></div><div class="p5-divider"></div><div class="p5-stats"><div class="p5-stat"><div class="p5-sn"></div><div class="p5-sl"></div></div><div class="p5-stat"><div class="p5-sn"></div><div class="p5-sl"></div></div><div class="p5-stat"><div class="p5-sn"></div><div class="p5-sl"></div></div></div><div class="p5-bio"><div class="p5-bl"></div><div class="p5-bl s"></div></div><div class="p5-follow"></div></div></div>
+  </div>
+</section>
+
+<section class="use-section">
+  <div class="section-label">— Für wen ist das?</div>
+  <h2 class="section-title">Gemacht für Creator,<br>die wachsen wollen.</h2>
+  <div class="use-list">
+    <div class="use-item"><div class="use-num">01</div><div class="use-content"><h3>Instagram Creator</h3><p>Konsistenter Feed-Auftritt ohne Stunden in Canva zu verbringen. Einfach Farbe & Text tauschen, fertig.</p></div></div>
+    <div class="use-item"><div class="use-num">02</div><div class="use-content"><h3>TikTok Creator</h3><p>Story-Templates und Reels-Cover, die im Scroll stoppen. 9:16 Format, sofort einsatzbereit.</p></div></div>
+    <div class="use-item"><div class="use-num">03</div><div class="use-content"><h3>Personal Brand</h3><p>Professioneller LinkedIn-Auftritt mit Carousel-Slides, die Expertise zeigen und viral gehen.</p></div></div>
+    <div class="use-item"><div class="use-num">04</div><div class="use-content"><h3>Freelancer & Agenturen</h3><p>Für mehrere Kunden gleichzeitig anpassbar. Markenfarben & Logo in Sekunden getauscht.</p></div></div>
+  </div>
+</section>
+
+<section class="captions-section">
+  <div class="section-label">— Bonus: Caption Vorlagen</div>
+  <h2 class="section-title">50 Captions.<br>Sofort einsatzbereit.</h2>
+  <div class="caption-cards">
+    <div class="caption-card"><div class="caption-platform">Instagram</div><div class="caption-text">„Niemand hat mir das beigebracht. Ich habe es mir selbst erarbeitet — und jetzt teile ich es mit dir. 🔥 Speicher dir diesen Post, du wirst ihn brauchen."</div><div class="caption-hashtags">#creator #contentcreator #wachstum</div></div>
+    <div class="caption-card"><div class="caption-platform">TikTok</div><div class="caption-text">„Dinge, die ich mit 10k Followern gelernt habe, die mir niemand gesagt hat 👇 Bleib bis zum Ende — das letzte überrascht dich."</div><div class="caption-hashtags">#tiktok #wachstumstipps #viral</div></div>
+    <div class="caption-card"><div class="caption-platform">LinkedIn</div><div class="caption-text">„Vor 12 Monaten hatte ich 0 Follower auf LinkedIn. Heute erreiche ich 50.000 Menschen pro Monat. Was ich verändert habe → (Swipe)"</div><div class="caption-hashtags">#linkedin #personalbrand #reichweite</div></div>
+    <div class="caption-card"><div class="caption-platform">Universal</div><div class="caption-text">„Die meisten Leute scrollen einfach weiter. Aber du hast gestoppt — das sagt alles über dich. Kommentiere 'INFO' und ich schicke dir alles kostenlos. 💬"</div><div class="caption-hashtags">#engagement #community #creator</div></div>
+  </div>
+</section>
+
+<section class="pricing-section">
+  <div class="section-label">— Preis</div>
+  <h2 class="section-title">Ein Preis. Alles drin.<br>Für immer.</h2>
+  <div class="price-card">
+    <div class="price-oldprice">Regulärer Preis: 49 €</div>
+    <div class="price-amount"><span>€</span>17</div>
+    <div class="price-save">🔥 LAUNCH-PREIS — 65% gespart</div>
+    <ul class="price-features">
+      <li>30 Social Media Templates (Canva-Dateien)</li>
+      <li>10 Feed Posts (Instagram & TikTok)</li>
+      <li>8 Story & Reels Cover Templates</li>
+      <li>6 LinkedIn Carousel Templates</li>
+      <li>6 Quote Cards & Stats Templates</li>
+      <li>50 fertige Caption-Vorlagen (DE)</li>
+      <li>Kostenlose Updates für immer</li>
+      <li>Kommerzielle Nutzung inklusive</li>
+    </ul>
+    <button class="btn-buy">Jetzt für 17 € kaufen →</button>
+    <div class="price-note">💳 Sofortdownload nach Kauf · Kein Abo · Einmalig</div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Creator Template Pack™</div>
+  <div>© 2026 · Digitales Produkt · Alle Rechte vorbehalten</div>
+</footer>
+
+</body>
+</html>
